@@ -1,0 +1,18 @@
+services:
+  postgres:
+    # version linux ultra ligero ocupa poco espacio
+    image: postgres:16-alpine
+    container_name: orderflow-postgres
+    environment:
+      POSTGRES_DB: orderflow_db
+      POSTGRES_USER: orderflow_user
+      POSTGRES_PASSWORD: orderflow_password
+    ports:
+      # conecta a este puerto del ordenador y puerto interno del contenedor
+      - "5432:5432"
+    # crea un disco virtual persistente, si apagamos o borramos los datos se mantienen
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
