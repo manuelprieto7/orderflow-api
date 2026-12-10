@@ -1,16 +1,16 @@
 spring:
   application:
-   name: orderflow-api
+    name: orderflow-api
 
-datasource:
-  url: jdbc:postgresql://localhost:5432/orderflow_db
-  username: orderflow_user
-  password: orderflow_password
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orderflow_db
+    username: orderflow_user
+    password: orderflow_password
 
-jpa:
-  hibernate:
-    ddl-auto: validate
-  show-sql: true
-  properties:
+  jpa:
     hibernate:
-      format_sql: true
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
