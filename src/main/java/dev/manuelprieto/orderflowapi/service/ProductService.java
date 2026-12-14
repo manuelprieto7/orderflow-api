@@ -3,6 +3,7 @@ package dev.manuelprieto.orderflowapi.service;
 import dev.manuelprieto.orderflowapi.dto.CreateProductRequest;
 import dev.manuelprieto.orderflowapi.dto.ProductResponse;
 import dev.manuelprieto.orderflowapi.entity.Product;
+import dev.manuelprieto.orderflowapi.exception.DuplicateResourceException;
 import dev.manuelprieto.orderflowapi.repository.ProductRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -25,11 +26,9 @@ public class ProductService {
 
         if(productRepository.existsBySku(request.sku())){
 
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Ya existe un producto con el SKU: "
-                    + request.sku()
+            throw new DuplicateResourceException(
+                    "Product with SKU '" + request.sku() + "' already exists"
             );
-
         }
 
         Product product = new Product(

@@ -5,21 +5,21 @@ import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 public record CreateProductRequest(
-        @NotBlank(message = "El SKU es obligatorio")
-        @Size(max = 50, message = "El SKU no puede superar los 50 caracteres")
+        @NotBlank(message = "SKU is required")
+        @Size(max = 50, message = "SKU cannot exceed 50 characters")
         String sku,
-        @NotBlank(message = "El nombre es obligatorio")
-        @Size(max = 150, message = "El nombre no puede superar los 150 caracteres")
+        @NotBlank(message = "Name is required")
+        @Size(max = 150, message = "Name cannot exceed 150 characters")
         String name,
 
         String description,
 
-        @NotNull(message = "El precio es obligatorio")
-        @DecimalMin(value = "0.00", message = "El precio no puede ser negativo")
+        @NotNull(message = "Price is required")
+        @DecimalMin(value = "0.00", message = "Price cannot be negative")
         BigDecimal price,
 
-        @NotNull(message = "El stock es obligatorio")
-        @Min(value = 0,  message = "El stock no puede ser negativo")
+        @NotNull(message = "Stock is required")
+        @Min(value = 0,  message = "Stock cannot be negative")
         Integer stockQuantity
 
 ) {}
